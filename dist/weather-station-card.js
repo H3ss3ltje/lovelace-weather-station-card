@@ -696,24 +696,16 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       </div>
     `}_renderHeroCompassWind(){const e=this._config.settings||{},t=this._stateObj("wind_speed_entity"),i=Fe(Se(this._stateObj("wind_direction_entity")),e.invert_wind_direction);if(null==i&&!t)return this._needleTarget=null,R`<div class="hero-wind empty">
         ${this._t("common.compass_configure")}
-      </div>`;null==i&&(this._needleTarget=null);const n=Se(t),s=Be(t,"m/s"),r=Ce(i),o=r?this._t(`compass.${r}`):null,a=e.show_beaufort?nt(it(n,s)):null,l=this._clickable("wind_direction_entity")||this._clickable("wind_speed_entity"),c=null!=a?`${this._t("wind.beaufort",{value:a.n})} - ${this._t(`beaufort.${a.key}`)}`:"";return R`
+      </div>`;null==i&&(this._needleTarget=null);const n=Se(t),s=Be(t,"m/s"),r=Ce(i),o=r?this._t(`compass.${r}`):null,a=nt(it(n,s)),l=this._clickable("wind_direction_entity")||this._clickable("wind_speed_entity");return R`
       <div
         class="hero-wind ${l?"tappable":""}"
         @click=${e=>{e.stopPropagation(),this._handleClick(this._config.wind_direction_entity?"wind_direction_entity":"wind_speed_entity")}}
       >
         ${null!=i?this._renderCompass(i,o,{size:"hero"}):R`<div class="compass hero placeholder"></div>`}
         <div class="hero-wind-meta">
-          <div class="hero-wind-col">
-            <div class="hero-wind-primary">${o||"—"}</div>
-            <div class="hero-wind-secondary">
-              ${null!=i?`${je(i,0)}°`:"—"}
-            </div>
-          </div>
-          <div class="hero-wind-col hero-wind-col-end">
-            <div class="hero-wind-primary">
-              ${null!=n?`${je(n,1)} ${s}`:"—"}
-            </div>
-            ${c?R`<div class="hero-wind-secondary">${c}</div>`:V}
+          <div class="hero-wind-primary">${o||"—"}</div>
+          <div class="hero-wind-primary hero-wind-bft">
+            ${null!=a?this._t("wind.beaufort",{value:a.n}):"—"}
           </div>
         </div>
       </div>
@@ -962,7 +954,9 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       }
       .hero.has-compass .hero-time-col {
         align-self: start;
+        align-items: center;
         padding-top: 2px;
+        text-align: center;
       }
       .hero-time {
         font-size: 4.5rem;
@@ -977,18 +971,17 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       }
       .hero-time-col.with-compass .hero-time {
         font-size: 3.25rem;
-        text-align: right;
-        align-self: stretch;
+        text-align: center;
+        align-self: center;
       }
       .hero-wind {
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        min-width: 0;
-        width: max-content;
+        width: 78px;
         max-width: 100%;
-        align-self: flex-end;
+        box-sizing: border-box;
       }
       .hero-wind .compass.hero {
         flex: 0 0 auto;
@@ -996,24 +989,19 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       .hero-wind.empty {
         font-size: 0.75rem;
         color: var(--wsc-muted-text, var(--secondary-text-color));
-        text-align: right;
+        text-align: center;
+        width: auto;
         max-width: 9rem;
         line-height: 1.25;
-        align-self: flex-end;
       }
       .hero-wind-meta {
-        display: grid;
-        grid-template-columns: auto auto;
-        column-gap: 16px;
-        row-gap: 1px;
-        width: max-content;
-        min-width: 78px;
-        max-width: 100%;
-        align-items: start;
+        display: flex;
+        align-items: baseline;
         justify-content: space-between;
-      }
-      .hero-wind-col-end {
-        text-align: right;
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 1px;
       }
       .hero-wind-primary {
         font-size: 1.05rem;
@@ -1022,15 +1010,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
         color: var(--primary-text-color);
         white-space: nowrap;
       }
-      .hero-wind-secondary {
-        font-size: 0.7rem;
-        line-height: 1.25;
-        color: var(--wsc-muted-text, var(--secondary-text-color));
-        white-space: normal;
-        max-width: 7.25rem;
-      }
-      .hero-wind-col-end .hero-wind-secondary {
-        margin-left: auto;
+      .hero-wind-bft {
         text-align: right;
       }
       .hero-minmax {
@@ -1363,6 +1343,9 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
           width: 64px;
           height: 64px;
         }
+        .hero-wind {
+          width: 64px;
+        }
       }
       /* Fallback when container queries are unavailable */
       @supports not (container-type: inline-size) {
@@ -1561,4 +1544,4 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       .tappable:hover {
         background: var(--divider-color, rgba(0, 0, 0, 0.08));
       }
-    `}}customElements.get(ye)||customElements.define(ye,At);class Ft extends At{static getStubConfig(){return{type:`custom:${fe}`,title:"Compass",wind_direction_entity:"",wind_speed_entity:"",settings:{compass_only:!0,show_beaufort:!0,show_wind_gust:!0,invert_wind_direction:!1,show_interactions:!0}}}setConfig(e){super.setConfig({...e,type:e?.type||`custom:${fe}`,settings:{...e?.settings||{},compass_only:!0}})}}customElements.get(fe)||customElements.define(fe,Ft),window.customCards=window.customCards||[],window.customCards.find(e=>e.type===ye)||window.customCards.push({type:ye,name:"Weather Station Card",description:"A modern, Mushroom-inspired weather station card.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),window.customCards.find(e=>e.type===fe)||window.customCards.push({type:fe,name:"Weather Station Compass",description:"Large standalone wind compass with smooth needle.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),console.info("%c WEATHER-STATION-CARD %c v1.8.21 ","color: white; background: #03a9f4; font-weight: 700;","color: #03a9f4; background: white; font-weight: 700;");export{At as WeatherStationCard,Ft as WeatherStationCompassCard};
+    `}}customElements.get(ye)||customElements.define(ye,At);class Ft extends At{static getStubConfig(){return{type:`custom:${fe}`,title:"Compass",wind_direction_entity:"",wind_speed_entity:"",settings:{compass_only:!0,show_beaufort:!0,show_wind_gust:!0,invert_wind_direction:!1,show_interactions:!0}}}setConfig(e){super.setConfig({...e,type:e?.type||`custom:${fe}`,settings:{...e?.settings||{},compass_only:!0}})}}customElements.get(fe)||customElements.define(fe,Ft),window.customCards=window.customCards||[],window.customCards.find(e=>e.type===ye)||window.customCards.push({type:ye,name:"Weather Station Card",description:"A modern, Mushroom-inspired weather station card.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),window.customCards.find(e=>e.type===fe)||window.customCards.push({type:fe,name:"Weather Station Compass",description:"Large standalone wind compass with smooth needle.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),console.info("%c WEATHER-STATION-CARD %c v1.8.22 ","color: white; background: #03a9f4; font-weight: 700;","color: #03a9f4; background: white; font-weight: 700;");export{At as WeatherStationCard,Ft as WeatherStationCompassCard};

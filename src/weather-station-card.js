@@ -844,9 +844,7 @@ class WeatherStationCard extends LitElement {
     const speedUnit = unit(speedObj, "m/s");
     const compassKey = degToCompass(dirDeg);
     const compass = compassKey ? this._t(`compass.${compassKey}`) : null;
-    const bft = s.show_beaufort
-      ? beaufort(toMetersPerSecond(speed, speedUnit))
-      : null;
+    const bft = beaufort(toMetersPerSecond(speed, speedUnit));
 
     const windClick = (e) => {
       e.stopPropagation();
@@ -860,13 +858,6 @@ class WeatherStationCard extends LitElement {
       this._clickable("wind_direction_entity") ||
       this._clickable("wind_speed_entity");
 
-    const bftLine =
-      bft != null
-        ? `${this._t("wind.beaufort", { value: bft.n })} - ${this._t(
-            `beaufort.${bft.key}`
-          )}`
-        : "";
-
     return html`
       <div
         class="hero-wind ${windTap ? "tappable" : ""}"
@@ -876,19 +867,11 @@ class WeatherStationCard extends LitElement {
           ? this._renderCompass(dirDeg, compass, { size: "hero" })
           : html`<div class="compass hero placeholder"></div>`}
         <div class="hero-wind-meta">
-          <div class="hero-wind-col">
-            <div class="hero-wind-primary">${compass || "—"}</div>
-            <div class="hero-wind-secondary">
-              ${dirDeg != null ? `${round(dirDeg, 0)}°` : "—"}
-            </div>
-          </div>
-          <div class="hero-wind-col hero-wind-col-end">
-            <div class="hero-wind-primary">
-              ${speed != null ? `${round(speed, 1)} ${speedUnit}` : "—"}
-            </div>
-            ${bftLine
-              ? html`<div class="hero-wind-secondary">${bftLine}</div>`
-              : nothing}
+          <div class="hero-wind-primary">${compass || "—"}</div>
+          <div class="hero-wind-primary hero-wind-bft">
+            ${bft != null
+              ? this._t("wind.beaufort", { value: bft.n })
+              : "—"}
           </div>
         </div>
       </div>
@@ -1619,7 +1602,9 @@ class WeatherStationCard extends LitElement {
       }
       .hero.has-compass .hero-time-col {
         align-self: start;
+        align-items: center;
         padding-top: 2px;
+        text-align: center;
       }
       .hero-time {
         font-size: 4.5rem;
@@ -1634,18 +1619,17 @@ class WeatherStationCard extends LitElement {
       }
       .hero-time-col.with-compass .hero-time {
         font-size: 3.25rem;
-        text-align: right;
-        align-self: stretch;
+        text-align: center;
+        align-self: center;
       }
       .hero-wind {
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        min-width: 0;
-        width: max-content;
+        width: 78px;
         max-width: 100%;
-        align-self: flex-end;
+        box-sizing: border-box;
       }
       .hero-wind .compass.hero {
         flex: 0 0 auto;
@@ -1653,24 +1637,19 @@ class WeatherStationCard extends LitElement {
       .hero-wind.empty {
         font-size: 0.75rem;
         color: var(--wsc-muted-text, var(--secondary-text-color));
-        text-align: right;
+        text-align: center;
+        width: auto;
         max-width: 9rem;
         line-height: 1.25;
-        align-self: flex-end;
       }
       .hero-wind-meta {
-        display: grid;
-        grid-template-columns: auto auto;
-        column-gap: 16px;
-        row-gap: 1px;
-        width: max-content;
-        min-width: 78px;
-        max-width: 100%;
-        align-items: start;
+        display: flex;
+        align-items: baseline;
         justify-content: space-between;
-      }
-      .hero-wind-col-end {
-        text-align: right;
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 1px;
       }
       .hero-wind-primary {
         font-size: 1.05rem;
@@ -1679,15 +1658,7 @@ class WeatherStationCard extends LitElement {
         color: var(--primary-text-color);
         white-space: nowrap;
       }
-      .hero-wind-secondary {
-        font-size: 0.7rem;
-        line-height: 1.25;
-        color: var(--wsc-muted-text, var(--secondary-text-color));
-        white-space: normal;
-        max-width: 7.25rem;
-      }
-      .hero-wind-col-end .hero-wind-secondary {
-        margin-left: auto;
+      .hero-wind-bft {
         text-align: right;
       }
       .hero-minmax {
@@ -2019,6 +1990,9 @@ class WeatherStationCard extends LitElement {
         .compass.hero {
           width: 64px;
           height: 64px;
+        }
+        .hero-wind {
+          width: 64px;
         }
       }
       /* Fallback when container queries are unavailable */

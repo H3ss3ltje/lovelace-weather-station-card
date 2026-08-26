@@ -188,6 +188,7 @@ All entities are optional. A section is only rendered when its entity is set. Zi
 | `show_rain_hero`             | boolean | `true`  | Show rain rate / today in the hero stats row.            |
 | `show_hero_time`             | boolean | `true`  | Show the current time in a large column on the right.    |
 | `hide_hero_time_mobile`      | boolean | `false` | Hide the hero time when the card is narrow (phones).     |
+| `show_hero_compass`          | boolean | `false` | Show compass + wind direction/speed under the hero time. |
 | `show_beaufort`              | boolean | `true`  | Show Beaufort number + description on the wind tile.     |
 | `show_wind_gust`             | boolean | `true`  | Show wind gust in the wind tile.                         |
 | `invert_wind_direction`      | boolean | `false` | Flip 180° when the sensor reports *toward* instead of meteorological *from*. |

@@ -155,6 +155,7 @@ export default {
     show_rain_hero: "Regen / neerslag in hero (zijkant)",
     show_hero_time: "Huidige tijd in hero",
     hide_hero_time_mobile: "Tijd verbergen op mobiel / smalle kaarten",
+    show_hero_compass: "Kompas + wind onder de tijd in hero",
     show_beaufort: "Beaufortschaal",
     show_wind_gust: "Windstoot",
     invert_wind_direction: "Windrichting omkeren (sensor geeft heen-richting i.p.v. herkomst)",

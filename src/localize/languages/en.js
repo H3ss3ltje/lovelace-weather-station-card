@@ -155,6 +155,7 @@ export default {
     show_rain_hero: "Rain rate / today in hero side panel",
     show_hero_time: "Current time in hero",
     hide_hero_time_mobile: "Hide hero time on mobile / narrow cards",
+    show_hero_compass: "Compass + wind under hero time",
     show_beaufort: "Beaufort scale",
     show_wind_gust: "Wind gust",
     invert_wind_direction: "Invert wind direction (sensor reports toward, not from)",

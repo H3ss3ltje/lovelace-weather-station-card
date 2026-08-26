@@ -717,17 +717,22 @@ class WeatherStationCard extends LitElement {
       feels == null ? comfortKey(temp, humidity) : null;
     const minmax = s.show_minmax ? this._todayMinMax() : null;
     const rain = this._heroRainParts(rainOn, rainRate);
-    // Compass lives on the dedicated compass card — not in the hero.
-    this._needleTarget = null;
 
     const conditionText = this._t(`condition.${condition.labelKey}`);
     const showTime = s.show_hero_time !== false;
+    const showCompass = s.show_hero_compass === true;
     const hideTimeMobile = s.hide_hero_time_mobile === true;
+    const showRight = showTime || showCompass;
     const hasStats =
       feels != null ||
       comfort != null ||
       dew != null ||
       (rain && (rain.rate || rain.today));
+
+    if (!showCompass) {
+      // Compass lives on the dedicated compass card — not in the hero.
+      this._needleTarget = null;
+    }
 
     const rainClick = (e) => {
       e.stopPropagation();
@@ -746,7 +751,7 @@ class WeatherStationCard extends LitElement {
 
     return html`
       <div
-        class="hero ${showTime ? "has-time" : ""} ${hideTimeMobile ? "hide-time-mobile" : ""} ${this._clickable("temperature_entity") ? "tappable" : ""}"
+        class="hero ${showRight ? "has-time" : ""} ${showCompass ? "has-compass" : ""} ${hideTimeMobile ? "hide-time-mobile" : ""} ${this._clickable("temperature_entity") ? "tappable" : ""}"
         @click=${() => this._handleClick("temperature_entity")}
       >
         <div class="hero-icon-wrap">
@@ -807,9 +812,85 @@ class WeatherStationCard extends LitElement {
               </div>`
             : nothing}
         </div>
-        ${showTime
-          ? html`<div class="hero-time-col">${formatNowTime(this.hass)}</div>`
+        ${showRight
+          ? html`<div class="hero-time-col ${showCompass ? "with-compass" : ""}">
+              ${showTime
+                ? html`<div class="hero-time">${formatNowTime(this.hass)}</div>`
+                : nothing}
+              ${showCompass ? this._renderHeroCompassWind() : nothing}
+            </div>`
           : nothing}
+      </div>
+    `;
+  }
+
+  /** Compact compass + wind direction/speed under the hero clock. */
+  _renderHeroCompassWind() {
+    const s = this._config.settings || {};
+    const speedObj = this._stateObj("wind_speed_entity");
+    const dirDeg = windDirectionDegrees(
+      numericState(this._stateObj("wind_direction_entity")),
+      s.invert_wind_direction
+    );
+    if (dirDeg == null && !speedObj) {
+      this._needleTarget = null;
+      return html`<div class="hero-wind empty">
+        ${this._t("common.compass_configure")}
+      </div>`;
+    }
+    if (dirDeg == null) this._needleTarget = null;
+
+    const speed = numericState(speedObj);
+    const speedUnit = unit(speedObj, "m/s");
+    const compassKey = degToCompass(dirDeg);
+    const compass = compassKey ? this._t(`compass.${compassKey}`) : null;
+    const bft = s.show_beaufort
+      ? beaufort(toMetersPerSecond(speed, speedUnit))
+      : null;
+
+    const windClick = (e) => {
+      e.stopPropagation();
+      this._handleClick(
+        this._config.wind_direction_entity
+          ? "wind_direction_entity"
+          : "wind_speed_entity"
+      );
+    };
+    const windTap =
+      this._clickable("wind_direction_entity") ||
+      this._clickable("wind_speed_entity");
+
+    const bftLine =
+      bft != null
+        ? `${this._t("wind.beaufort", { value: bft.n })} - ${this._t(
+            `beaufort.${bft.key}`
+          )}`
+        : "";
+
+    return html`
+      <div
+        class="hero-wind ${windTap ? "tappable" : ""}"
+        @click=${windClick}
+      >
+        ${dirDeg != null
+          ? this._renderCompass(dirDeg, compass, { size: "hero" })
+          : html`<div class="compass hero placeholder"></div>`}
+        <div class="hero-wind-meta">
+          <div class="hero-wind-col">
+            <div class="hero-wind-primary">${compass || "—"}</div>
+            <div class="hero-wind-secondary">
+              ${dirDeg != null ? `${round(dirDeg, 0)}°` : "—"}
+            </div>
+          </div>
+          <div class="hero-wind-col hero-wind-col-end">
+            <div class="hero-wind-primary">
+              ${speed != null ? `${round(speed, 1)} ${speedUnit}` : "—"}
+            </div>
+            ${bftLine
+              ? html`<div class="hero-wind-secondary">${bftLine}</div>`
+              : nothing}
+          </div>
+        </div>
       </div>
     `;
   }
@@ -1088,7 +1169,7 @@ class WeatherStationCard extends LitElement {
     `;
   }
 
-  _renderCompass(deg, compass, { large = false } = {}) {
+  _renderCompass(deg, compass, { large = false, size = null } = {}) {
     // Labels use meteorological *from*; needle points where the wind blows *toward*.
     const needleDeg = ((Number(deg) + 180) % 360 + 360) % 360;
     this._needleTarget = needleDeg;
@@ -1096,9 +1177,10 @@ class WeatherStationCard extends LitElement {
     // Rotation is applied in _startNeedleAnimation (smooth shortest-path easing).
     const initial =
       this._needleCurrent != null ? this._needleCurrent : needleDeg;
+    const sizeClass = size === "hero" ? "hero" : large ? "lg" : "";
     return html`
       <div
-        class="compass ${large ? "lg" : ""}"
+        class="compass ${sizeClass}"
         title="${compass || ""} (${round(deg, 0)}°)"
       >
         <svg
@@ -1520,13 +1602,65 @@ class WeatherStationCard extends LitElement {
         flex: 0 0 auto;
         align-self: center;
         padding-left: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        text-align: right;
+      }
+      .hero-time {
         font-size: 4.5rem;
         font-weight: 650;
         line-height: 1;
         color: var(--primary-text-color);
         letter-spacing: -0.02em;
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
         text-align: right;
+        align-self: stretch;
+      }
+      .hero-time-col.with-compass .hero-time {
+        font-size: 3.25rem;
+        text-align: center;
+        align-self: center;
+      }
+      .hero-wind {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .hero-wind.empty {
+        font-size: 0.75rem;
+        color: var(--wsc-muted-text, var(--secondary-text-color));
+        text-align: center;
+        max-width: 9rem;
+        line-height: 1.25;
+      }
+      .hero-wind-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 12px;
+        width: 100%;
+        min-width: 7.5rem;
+        align-items: start;
+      }
+      .hero-wind-col-end {
+        text-align: right;
+      }
+      .hero-wind-primary {
+        font-size: 1.05rem;
+        font-weight: 650;
+        line-height: 1.15;
+        color: var(--primary-text-color);
+        white-space: nowrap;
+      }
+      .hero-wind-secondary {
+        font-size: 0.72rem;
+        line-height: 1.2;
+        color: var(--wsc-muted-text, var(--secondary-text-color));
         white-space: nowrap;
       }
       .hero-minmax {
@@ -1816,8 +1950,13 @@ class WeatherStationCard extends LitElement {
           display: none;
         }
         .hero-time-col {
-          font-size: 3.5rem;
           padding-left: 8px;
+        }
+        .hero-time {
+          font-size: 3.5rem;
+        }
+        .hero-time-col.with-compass .hero-time {
+          font-size: 2.6rem;
         }
         .hero-stats {
           gap: 8px 16px;
@@ -1835,14 +1974,24 @@ class WeatherStationCard extends LitElement {
           width: 75px;
           height: 75px;
         }
-        .hero-time-col {
+        .hero-time {
           font-size: 3rem;
+        }
+        .hero-time-col.with-compass .hero-time {
+          font-size: 2.2rem;
         }
         .hero-temp {
           font-size: 1.75rem;
         }
         .hero-stat-value {
           font-size: 0.95rem;
+        }
+        .hero-wind-primary {
+          font-size: 0.92rem;
+        }
+        .compass.hero {
+          width: 64px;
+          height: 64px;
         }
       }
       /* Fallback when container queries are unavailable */
@@ -1940,6 +2089,16 @@ class WeatherStationCard extends LitElement {
         color: var(--wsc-muted-text, var(--secondary-text-color));
         font-size: 0.6rem;
       }
+      .compass.hero {
+        width: 78px;
+        height: 78px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        box-shadow: inset 0 0 0 1.25px var(--divider-color, rgba(0, 0, 0, 0.18));
+      }
+      .compass.hero.placeholder {
+        opacity: 0.35;
+      }
       .compass.lg {
         width: min(70vw, 220px);
         height: min(70vw, 220px);
@@ -1971,6 +2130,10 @@ class WeatherStationCard extends LitElement {
       .compass .c-s { top: 44px; left: 50%; }
       .compass .c-e { top: 50%; left: 44px; }
       .compass .c-w { top: 50%; left: 8px; }
+      .compass.hero .c-n { top: 11px; }
+      .compass.hero .c-s { top: calc(100% - 11px); }
+      .compass.hero .c-e { left: calc(100% - 11px); }
+      .compass.hero .c-w { left: 11px; }
       .compass.lg .c-n { top: 18px; }
       .compass.lg .c-s { top: calc(100% - 18px); }
       .compass.lg .c-e { left: calc(100% - 18px); }

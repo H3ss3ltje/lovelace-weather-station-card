@@ -156,6 +156,7 @@ export default {
     show_rain_hero: "Regen / neerslag im Hero (Seitenbereich)",
     show_hero_time: "Aktuelle Uhrzeit im Hero",
     hide_hero_time_mobile: "Uhrzeit auf Mobil / schmalen Karten ausblenden",
+    show_hero_compass: "Kompass + Wind unter der Uhrzeit im Hero",
     show_beaufort: "Beaufort-Skala",
     show_wind_gust: "Windböe",
     invert_wind_direction: "Windrichtung umkehren (Sensor meldet Ziel-, nicht Herkunftsrichtung)",

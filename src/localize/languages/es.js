@@ -156,6 +156,7 @@ export default {
     show_rain_hero: "Lluvia / precipitación en hero (panel lateral)",
     show_hero_time: "Hora actual en hero",
     hide_hero_time_mobile: "Ocultar hora en móvil / tarjetas estrechas",
+    show_hero_compass: "Brújula + viento bajo la hora en hero",
     show_beaufort: "Escala de Beaufort",
     show_wind_gust: "Ráfaga de viento",
     invert_wind_direction: "Invertir dirección (el sensor indica hacia dónde sopla)",

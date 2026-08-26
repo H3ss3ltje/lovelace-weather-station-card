@@ -848,12 +848,6 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       .hero.has-time {
         grid-template-columns: auto minmax(0, 1fr) auto;
       }
-      .hero.has-compass {
-        align-items: start;
-      }
-      .hero.has-compass .hero-icon-wrap {
-        align-self: center;
-      }
       .wsc-icon {
         display: inline-flex;
         align-items: center;
@@ -874,7 +868,7 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
-        align-self: stretch;
+        align-self: center;
         padding: 0 4px 0 0;
       }
 
@@ -925,6 +919,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
         flex-direction: column;
         gap: 2px;
         min-width: 0;
+        align-self: center;
+        justify-content: center;
       }
       .hero-condition {
         font-size: 0.95rem;
@@ -953,9 +949,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
         justify-self: end;
       }
       .hero.has-compass .hero-time-col {
-        align-self: start;
+        align-self: center;
         align-items: center;
-        padding-top: 2px;
         text-align: center;
       }
       .hero-time {
@@ -1544,4 +1539,4 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       .tappable:hover {
         background: var(--divider-color, rgba(0, 0, 0, 0.08));
       }
-    `}}customElements.get(ye)||customElements.define(ye,At);class Ft extends At{static getStubConfig(){return{type:`custom:${fe}`,title:"Compass",wind_direction_entity:"",wind_speed_entity:"",settings:{compass_only:!0,show_beaufort:!0,show_wind_gust:!0,invert_wind_direction:!1,show_interactions:!0}}}setConfig(e){super.setConfig({...e,type:e?.type||`custom:${fe}`,settings:{...e?.settings||{},compass_only:!0}})}}customElements.get(fe)||customElements.define(fe,Ft),window.customCards=window.customCards||[],window.customCards.find(e=>e.type===ye)||window.customCards.push({type:ye,name:"Weather Station Card",description:"A modern, Mushroom-inspired weather station card.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),window.customCards.find(e=>e.type===fe)||window.customCards.push({type:fe,name:"Weather Station Compass",description:"Large standalone wind compass with smooth needle.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),console.info("%c WEATHER-STATION-CARD %c v1.8.22 ","color: white; background: #03a9f4; font-weight: 700;","color: #03a9f4; background: white; font-weight: 700;");export{At as WeatherStationCard,Ft as WeatherStationCompassCard};
+    `}}customElements.get(ye)||customElements.define(ye,At);class Ft extends At{static getStubConfig(){return{type:`custom:${fe}`,title:"Compass",wind_direction_entity:"",wind_speed_entity:"",settings:{compass_only:!0,show_beaufort:!0,show_wind_gust:!0,invert_wind_direction:!1,show_interactions:!0}}}setConfig(e){super.setConfig({...e,type:e?.type||`custom:${fe}`,settings:{...e?.settings||{},compass_only:!0}})}}customElements.get(fe)||customElements.define(fe,Ft),window.customCards=window.customCards||[],window.customCards.find(e=>e.type===ye)||window.customCards.push({type:ye,name:"Weather Station Card",description:"A modern, Mushroom-inspired weather station card.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),window.customCards.find(e=>e.type===fe)||window.customCards.push({type:fe,name:"Weather Station Compass",description:"Large standalone wind compass with smooth needle.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),console.info("%c WEATHER-STATION-CARD %c v1.8.23 ","color: white; background: #03a9f4; font-weight: 700;","color: #03a9f4; background: white; font-weight: 700;");export{At as WeatherStationCard,Ft as WeatherStationCompassCard};

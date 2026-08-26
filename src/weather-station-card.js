@@ -1496,12 +1496,6 @@ class WeatherStationCard extends LitElement {
       .hero.has-time {
         grid-template-columns: auto minmax(0, 1fr) auto;
       }
-      .hero.has-compass {
-        align-items: start;
-      }
-      .hero.has-compass .hero-icon-wrap {
-        align-self: center;
-      }
       .wsc-icon {
         display: inline-flex;
         align-items: center;
@@ -1522,7 +1516,7 @@ class WeatherStationCard extends LitElement {
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
-        align-self: stretch;
+        align-self: center;
         padding: 0 4px 0 0;
       }
 
@@ -1573,6 +1567,8 @@ class WeatherStationCard extends LitElement {
         flex-direction: column;
         gap: 2px;
         min-width: 0;
+        align-self: center;
+        justify-content: center;
       }
       .hero-condition {
         font-size: 0.95rem;
@@ -1601,9 +1597,8 @@ class WeatherStationCard extends LitElement {
         justify-self: end;
       }
       .hero.has-compass .hero-time-col {
-        align-self: start;
+        align-self: center;
         align-items: center;
-        padding-top: 2px;
         text-align: center;
       }
       .hero-time {

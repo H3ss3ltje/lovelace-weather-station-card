@@ -1513,6 +1513,12 @@ class WeatherStationCard extends LitElement {
       .hero.has-time {
         grid-template-columns: auto minmax(0, 1fr) auto;
       }
+      .hero.has-compass {
+        align-items: start;
+      }
+      .hero.has-compass .hero-icon-wrap {
+        align-self: center;
+      }
       .wsc-icon {
         display: inline-flex;
         align-items: center;
@@ -1588,7 +1594,8 @@ class WeatherStationCard extends LitElement {
       .hero-condition {
         font-size: 0.95rem;
         color: var(--wsc-muted-text, var(--secondary-text-color));
-        margin-bottom: 2px;
+        margin-bottom: 4px;
+        line-height: 1.2;
       }
       .hero-temp {
         font-size: 2.15rem;
@@ -1601,13 +1608,18 @@ class WeatherStationCard extends LitElement {
       .hero-time-col {
         flex: 0 0 auto;
         align-self: center;
-        padding-left: 12px;
+        padding-left: 16px;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-end;
         gap: 6px;
         min-width: 0;
         text-align: right;
+        justify-self: end;
+      }
+      .hero.has-compass .hero-time-col {
+        align-self: start;
+        padding-top: 2px;
       }
       .hero-time {
         font-size: 4.5rem;
@@ -1622,30 +1634,40 @@ class WeatherStationCard extends LitElement {
       }
       .hero-time-col.with-compass .hero-time {
         font-size: 3.25rem;
-        text-align: center;
-        align-self: center;
+        text-align: right;
+        align-self: stretch;
       }
       .hero-wind {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         min-width: 0;
+        width: max-content;
+        max-width: 100%;
+        align-self: flex-end;
+      }
+      .hero-wind .compass.hero {
+        flex: 0 0 auto;
       }
       .hero-wind.empty {
         font-size: 0.75rem;
         color: var(--wsc-muted-text, var(--secondary-text-color));
-        text-align: center;
+        text-align: right;
         max-width: 9rem;
         line-height: 1.25;
+        align-self: flex-end;
       }
       .hero-wind-meta {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px 12px;
-        width: 100%;
-        min-width: 7.5rem;
+        grid-template-columns: auto auto;
+        column-gap: 16px;
+        row-gap: 1px;
+        width: max-content;
+        min-width: 78px;
+        max-width: 100%;
         align-items: start;
+        justify-content: space-between;
       }
       .hero-wind-col-end {
         text-align: right;
@@ -1658,10 +1680,15 @@ class WeatherStationCard extends LitElement {
         white-space: nowrap;
       }
       .hero-wind-secondary {
-        font-size: 0.72rem;
-        line-height: 1.2;
+        font-size: 0.7rem;
+        line-height: 1.25;
         color: var(--wsc-muted-text, var(--secondary-text-color));
-        white-space: nowrap;
+        white-space: normal;
+        max-width: 7.25rem;
+      }
+      .hero-wind-col-end .hero-wind-secondary {
+        margin-left: auto;
+        text-align: right;
       }
       .hero-minmax {
         display: flex;
@@ -1699,9 +1726,9 @@ class WeatherStationCard extends LitElement {
         min-width: 0;
       }
       .hero-stat-label {
-        font-size: 0.72rem;
-        font-weight: 550;
-        letter-spacing: 0.02em;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--wsc-muted-text, var(--secondary-text-color));
       }

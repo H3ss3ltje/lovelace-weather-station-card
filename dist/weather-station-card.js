@@ -856,6 +856,12 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       .hero.has-time {
         grid-template-columns: auto minmax(0, 1fr) auto;
       }
+      .hero.has-compass {
+        align-items: start;
+      }
+      .hero.has-compass .hero-icon-wrap {
+        align-self: center;
+      }
       .wsc-icon {
         display: inline-flex;
         align-items: center;
@@ -931,7 +937,8 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       .hero-condition {
         font-size: 0.95rem;
         color: var(--wsc-muted-text, var(--secondary-text-color));
-        margin-bottom: 2px;
+        margin-bottom: 4px;
+        line-height: 1.2;
       }
       .hero-temp {
         font-size: 2.15rem;
@@ -944,13 +951,18 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       .hero-time-col {
         flex: 0 0 auto;
         align-self: center;
-        padding-left: 12px;
+        padding-left: 16px;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-end;
         gap: 6px;
         min-width: 0;
         text-align: right;
+        justify-self: end;
+      }
+      .hero.has-compass .hero-time-col {
+        align-self: start;
+        padding-top: 2px;
       }
       .hero-time {
         font-size: 4.5rem;
@@ -965,30 +977,40 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       }
       .hero-time-col.with-compass .hero-time {
         font-size: 3.25rem;
-        text-align: center;
-        align-self: center;
+        text-align: right;
+        align-self: stretch;
       }
       .hero-wind {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         min-width: 0;
+        width: max-content;
+        max-width: 100%;
+        align-self: flex-end;
+      }
+      .hero-wind .compass.hero {
+        flex: 0 0 auto;
       }
       .hero-wind.empty {
         font-size: 0.75rem;
         color: var(--wsc-muted-text, var(--secondary-text-color));
-        text-align: center;
+        text-align: right;
         max-width: 9rem;
         line-height: 1.25;
+        align-self: flex-end;
       }
       .hero-wind-meta {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px 12px;
-        width: 100%;
-        min-width: 7.5rem;
+        grid-template-columns: auto auto;
+        column-gap: 16px;
+        row-gap: 1px;
+        width: max-content;
+        min-width: 78px;
+        max-width: 100%;
         align-items: start;
+        justify-content: space-between;
       }
       .hero-wind-col-end {
         text-align: right;
@@ -1001,10 +1023,15 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
         white-space: nowrap;
       }
       .hero-wind-secondary {
-        font-size: 0.72rem;
-        line-height: 1.2;
+        font-size: 0.7rem;
+        line-height: 1.25;
         color: var(--wsc-muted-text, var(--secondary-text-color));
-        white-space: nowrap;
+        white-space: normal;
+        max-width: 7.25rem;
+      }
+      .hero-wind-col-end .hero-wind-secondary {
+        margin-left: auto;
+        text-align: right;
       }
       .hero-minmax {
         display: flex;
@@ -1042,9 +1069,9 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
         min-width: 0;
       }
       .hero-stat-label {
-        font-size: 0.72rem;
-        font-weight: 550;
-        letter-spacing: 0.02em;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--wsc-muted-text, var(--secondary-text-color));
       }
@@ -1534,4 +1561,4 @@ const e=globalThis,t=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
       .tappable:hover {
         background: var(--divider-color, rgba(0, 0, 0, 0.08));
       }
-    `}}customElements.get(ye)||customElements.define(ye,At);class Ft extends At{static getStubConfig(){return{type:`custom:${fe}`,title:"Compass",wind_direction_entity:"",wind_speed_entity:"",settings:{compass_only:!0,show_beaufort:!0,show_wind_gust:!0,invert_wind_direction:!1,show_interactions:!0}}}setConfig(e){super.setConfig({...e,type:e?.type||`custom:${fe}`,settings:{...e?.settings||{},compass_only:!0}})}}customElements.get(fe)||customElements.define(fe,Ft),window.customCards=window.customCards||[],window.customCards.find(e=>e.type===ye)||window.customCards.push({type:ye,name:"Weather Station Card",description:"A modern, Mushroom-inspired weather station card.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),window.customCards.find(e=>e.type===fe)||window.customCards.push({type:fe,name:"Weather Station Compass",description:"Large standalone wind compass with smooth needle.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),console.info("%c WEATHER-STATION-CARD %c v1.8.20 ","color: white; background: #03a9f4; font-weight: 700;","color: #03a9f4; background: white; font-weight: 700;");export{At as WeatherStationCard,Ft as WeatherStationCompassCard};
+    `}}customElements.get(ye)||customElements.define(ye,At);class Ft extends At{static getStubConfig(){return{type:`custom:${fe}`,title:"Compass",wind_direction_entity:"",wind_speed_entity:"",settings:{compass_only:!0,show_beaufort:!0,show_wind_gust:!0,invert_wind_direction:!1,show_interactions:!0}}}setConfig(e){super.setConfig({...e,type:e?.type||`custom:${fe}`,settings:{...e?.settings||{},compass_only:!0}})}}customElements.get(fe)||customElements.define(fe,Ft),window.customCards=window.customCards||[],window.customCards.find(e=>e.type===ye)||window.customCards.push({type:ye,name:"Weather Station Card",description:"A modern, Mushroom-inspired weather station card.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),window.customCards.find(e=>e.type===fe)||window.customCards.push({type:fe,name:"Weather Station Compass",description:"Large standalone wind compass with smooth needle.",preview:!0,documentationURL:"https://github.com/H3ss3ltje/lovelace-weather-station-card"}),console.info("%c WEATHER-STATION-CARD %c v1.8.21 ","color: white; background: #03a9f4; font-weight: 700;","color: #03a9f4; background: white; font-weight: 700;");export{At as WeatherStationCard,Ft as WeatherStationCompassCard};
